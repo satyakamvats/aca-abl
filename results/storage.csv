@@ -1,0 +1,8 @@
+policy,llc_lines,policy_bits_per_line,prefetch_bit_per_line,instrumentation_bits_per_line,table_bits,policy_bytes,prefetch_metadata_bytes,instrumentation_bytes,total_added_bytes,llc_budget_bytes,budget_fraction,notes
+baseline,4096,0,0,0,0,0,0,0,0,262144,0.0,actual baseline policy must be read from fork
+lru,4096,4,1,1,0,2048,512,512,3072,262144,0.01171875,4-bit way position per line
+srrip,4096,2,1,1,0,1024,512,512,2048,262144,0.0078125,2-bit RRPV per line
+ship,4096,17,1,1,49152,8704,512,512,15872,262144,0.060546875,2-bit RRPV + 14-bit signature + 1-bit outcome; 16Kx3-bit SHCT
+pacman_m,4096,2,1,1,0,1024,512,512,2048,262144,0.0078125,2-bit RRPV plus prefetch bit
+pacman_h,4096,2,1,1,0,1024,512,512,2048,262144,0.0078125,2-bit RRPV plus prefetch bit
+pacman_hm,4096,2,1,1,0,1024,512,512,2048,262144,0.0078125,2-bit RRPV plus prefetch bit

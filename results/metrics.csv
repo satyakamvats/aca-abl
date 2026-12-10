@@ -1,0 +1,1 @@
+status,policy,config,suite,split,trace_id,ipc,llc_demand_misses,llc_demand_accesses,llc_mpki,prefetch_fill_count,useless_prefetch_evictions,raw_file,diagnostic

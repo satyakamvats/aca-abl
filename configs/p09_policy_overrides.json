@@ -1,0 +1,9 @@
+{
+  "baseline": {"replacement": "__VERIFY_BASELINE_POLICY__"},
+  "lru": {"replacement": "p09_lru"},
+  "srrip": {"replacement": "p09_srrip"},
+  "ship": {"replacement": "p09_ship"},
+  "pacman_m": {"replacement": "p09_pacman_m"},
+  "pacman_h": {"replacement": "p09_pacman_h"},
+  "pacman_hm": {"replacement": "p09_pacman_hm"}
+}

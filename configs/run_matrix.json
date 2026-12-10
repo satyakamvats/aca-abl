@@ -1,0 +1,13 @@
+{
+  "configs": ["1C.fullBW", "1C.limitBW"],
+  "bandwidth_mtps": {"1C.fullBW": 4800, "1C.limitBW": 800},
+  "prefetchers": {"L1D": "Berti", "L2": "Pythia"},
+  "policies": ["baseline", "lru", "srrip", "ship", "pacman_m", "pacman_h", "pacman_hm"],
+  "suites": ["AI-ML", "Graph", "Google", "SPEC17"],
+  "traces_per_suite": 8,
+  "training_traces_per_suite": 5,
+  "held_out_traces_per_suite": 3,
+  "optional": ["4C", "shippp"],
+  "development_window": {"warmup_instructions": 1000000, "simulation_instructions": 5000000},
+  "final_window": {"source": "pinned DPC4 run rule", "status": "to be read from actual fork"}
+}

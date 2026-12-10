@@ -1,0 +1,15 @@
+{
+  "rule_id": "P09-trace-split-v1",
+  "academic_year": "2026-27",
+  "collections": {
+    "ai-ml": "AI-ML",
+    "Graph": "Graph",
+    "gtrace_v2": "Google",
+    "SPEC17": "SPEC17"
+  },
+  "traces_per_collection": 8,
+  "training_count": 5,
+  "held_out_count": 3,
+  "shuffle_key": "sha256(rule_id|academic_year|collection|manifest_path)",
+  "result_free": true
+}
