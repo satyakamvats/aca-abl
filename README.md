@@ -24,6 +24,19 @@ The exact baseline configuration filenames and replacement policy are not assume
 
 `reproduce.sh` only parses existing raw outputs and regenerates CSVs, storage accounting, figures, the PDF and the PPTX. `make_all.sh` is the opt-in full build/run driver and refuses to download traces or run a campaign until the user explicitly supplies the external paths and confirms free disk. No script selects traces based on results.
 
+## Windows run and automatic HTML report
+
+Open **MSYS2 UCRT64** and type only the commands, not the terminal prompt:
+
+```bash
+cd /d/ACA-P09
+export MSYSTEM=UCRT64
+export PATH=/ucrt64/bin:/usr/bin
+bash scripts/run_and_report.sh p09_lru_gcc traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz
+```
+
+The runner saves the raw log under `results/runs/`, creates a per-run HTML report there, and refreshes `results/run_report.html` with an IPC comparison chart for every completed log. Use a different label for each policy or trace, such as `baseline_gcc`, `p09_srrip_gcc`, or `p09_ship_gcc`. The default window is 1,000,000 warm-up instructions and 5,000,000 simulation instructions; override it with `WARMUP_INSTRUCTIONS` and `SIMULATION_INSTRUCTIONS` if the assignment run rule changes.
+
 ## Deliverables
 
 - `S5CSPE04_ABL2_1SI24CS157_Satyakam_Vats.pdf` is generated as a searchable combined submission pack.

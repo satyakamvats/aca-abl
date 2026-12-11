@@ -5,6 +5,7 @@ traces/
 
 # Generated experiment outputs and build products
 results/raw/
+results/runs/*.log
 results/*.log
 results/*.json
 results/*.csv

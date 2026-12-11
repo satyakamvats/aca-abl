@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Example:
+# bash /d/ACA-P09/scripts/run_and_report.sh p09_lru_gcc traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CHAMPSIM="$ROOT/external/ChampSim"
+RUNS="$ROOT/results/runs"
+LABEL="${1:?Give a run label, for example p09_lru_gcc}"
+TRACE="${2:?Give a trace path relative to external/ChampSim}"
+BINARY="${3:-$CHAMPSIM/bin/1C.fullBW.baseline}"
+WARMUP="${WARMUP_INSTRUCTIONS:-1000000}"
+SIM="${SIMULATION_INSTRUCTIONS:-5000000}"
+
+mkdir -p "$RUNS"
+LOG="$RUNS/$LABEL.log"
+HTML="$RUNS/$LABEL.html"
+OVERALL="$ROOT/results/run_report.html"
+export MSYSTEM=UCRT64
+export PATH="/ucrt64/bin:/usr/bin:$PATH"
+cd "$CHAMPSIM"
+echo "Running $LABEL"
+"$BINARY" --warmup-instructions "$WARMUP" --simulation-instructions "$SIM" "$TRACE" > "$LOG" 2>&1
+python3 "$ROOT/scripts/generate_run_report.py" --runs-dir "$RUNS" --input "$LOG" --output "$HTML" >/dev/null
+python3 "$ROOT/scripts/generate_run_report.py" --runs-dir "$RUNS" --output "$OVERALL" >/dev/null
+echo "Raw log: $LOG"
+echo "Run report: $HTML"
+echo "Comparison report: $OVERALL"
