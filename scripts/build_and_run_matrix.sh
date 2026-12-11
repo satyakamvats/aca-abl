@@ -14,18 +14,31 @@ else
   TRACES=("traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz")
 fi
 POLICIES=(baseline lru srrip ship pacman_m pacman_h pacman_hm)
+STRESS_CACHE="${STRESS_CACHE:-0}"
 
 export MSYSTEM=UCRT64
 export PATH="/ucrt64/bin:/usr/bin:$PATH"
 mkdir -p "$ROOT/configs/generated" "$CHAMPSIM/bin" "$ROOT/results/build_logs"
 
+if [[ "$STRESS_CACHE" == "1" ]]; then
+  BASELINE_CONFIG="$ROOT/configs/generated/1C.fullBW.baseline.stress.json"
+  "$PYWIN" "$ROOT/scripts/apply_config.py" --baseline "$CHAMPSIM/dpc4/1C.fullBW.baseline.json" --policy baseline --stress --out "$BASELINE_CONFIG" >/dev/null
+else
+  BASELINE_CONFIG="$CHAMPSIM/dpc4/1C.fullBW.baseline.json"
+fi
+
 for policy in "${POLICIES[@]}"; do
   echo "=== BUILDING $policy ==="
   if [[ "$policy" == baseline ]]; then
-    config="$CHAMPSIM/dpc4/1C.fullBW.baseline.json"
+    config="$BASELINE_CONFIG"
   else
-    config="$ROOT/configs/generated/1C.fullBW.p09_${policy}.json"
-    "$PYWIN" "$ROOT/scripts/apply_config.py" --baseline "$CHAMPSIM/dpc4/1C.fullBW.baseline.json" --policy "$policy" --out "$config" >/dev/null
+    if [[ "$STRESS_CACHE" == "1" ]]; then
+      config="$ROOT/configs/generated/1C.fullBW.p09_${policy}.stress.json"
+      "$PYWIN" "$ROOT/scripts/apply_config.py" --baseline "$CHAMPSIM/dpc4/1C.fullBW.baseline.json" --policy "$policy" --stress --out "$config" >/dev/null
+    else
+      config="$ROOT/configs/generated/1C.fullBW.p09_${policy}.json"
+      "$PYWIN" "$ROOT/scripts/apply_config.py" --baseline "$CHAMPSIM/dpc4/1C.fullBW.baseline.json" --policy "$policy" --out "$config" >/dev/null
+    fi
   fi
   (cd "$CHAMPSIM" && "$PYWIN" ./config.sh --no-compile-all-modules --module-dir "$ROOT/modules" "$config")
   "$PYWIN" "$ROOT/scripts/normalize_config_make.py" "$CHAMPSIM/_configuration.mk"
