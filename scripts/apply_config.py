@@ -27,7 +27,7 @@ def main():
         # These sizes are identical for every policy and intentionally make
         # the replacement decision visible in a compact, reproducible test.
         data["L1D"]["sets"], data["L1D"]["ways"] = 1, 1
-        data["L2C"]["sets"], data["L2C"]["ways"] = 8, 4
+        data["L2C"]["sets"], data["L2C"]["ways"] = 1, 1
         # DRRIP's built-in set-sampling logic requires at least 8 LLC sets.
         # Keep enough sets for DRRIP sampling, but use multiple ways so the
         # replacement algorithms have an actual victim choice to make.
