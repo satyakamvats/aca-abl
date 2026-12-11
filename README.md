@@ -48,7 +48,7 @@ bash scripts/build_and_run_matrix.sh \
 
 This builds DRRIP, LRU, SRRIP, SHiP-PC, PACMan-M, PACMan-H and PACMan-HM as separate executables, then runs every policy on every trace supplied to the command and refreshes one combined comparison HTML. Compiler warnings are saved under `results/build_logs/` instead of filling the terminal. To run the policy/trace jobs in parallel, use `PARALLEL_RUNS=1` before the command; this uses more CPU and memory.
 
-If a trace has no post-warmup L1D misses, use `STRESS_CACHE=1` for a controlled diagnostic comparison. This applies the same tiny L1D (1 set × 1 way) and a multi-way LLC (64 sets × 4 ways) to every policy, and disables L1D/L2 prefetching so demand replacement behavior is observable. The LLC has multiple ways intentionally, so policies have a real victim choice.
+If a trace has no post-warmup L1D misses, use `STRESS_CACHE=1` for a controlled diagnostic comparison. This applies the same tiny L1D (1×1), L2 (8×4), and multi-way LLC (64×4) geometry to every policy, and disables L1D/L2 prefetching so demand replacement behavior reaches the LLC. The LLC has multiple ways intentionally, so policies have a real victim choice.
 
 ## Deliverables
 
@@ -60,3 +60,4 @@ If a trace has no post-warmup L1D misses, use `STRESS_CACHE=1` for a controlled 
 ## AI assistance declaration
 
 AI assistance was used to create and review the code scaffold, documentation and document-generation templates. The student must inspect every line, run the actual experiment, rewrite the reading notes in their own words, and be able to explain the implementation in the viva.
+
