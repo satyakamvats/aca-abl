@@ -12,6 +12,7 @@ results/*.csv
 submission/rendered/
 *.o
 *.d
+__pycache__/
 
 # Local scratch files created by terminal experiments
 Appending
