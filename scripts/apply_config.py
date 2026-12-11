@@ -26,8 +26,8 @@ def main():
             raise SystemExit("Stress mode requires L1D and LLC objects in the baseline configuration.")
         # These sizes are identical for every policy and intentionally make
         # the replacement decision visible in a compact, reproducible test.
-        data["L1D"]["sets"], data["L1D"]["ways"] = 16, 4
-        data["LLC"]["sets"], data["LLC"]["ways"] = 256, 4
+        data["L1D"]["sets"], data["L1D"]["ways"] = 1, 1
+        data["LLC"]["sets"], data["LLC"]["ways"] = 4, 1
     out=pathlib.Path(args.out); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"out":str(out),"llc_path":path,"policy":obj.get("replacement")},indent=2))
 

@@ -48,7 +48,7 @@ bash scripts/build_and_run_matrix.sh \
 
 This builds DRRIP, LRU, SRRIP, SHiP-PC, PACMan-M, PACMan-H and PACMan-HM as separate executables, then runs every policy on every trace supplied to the command and refreshes one combined comparison HTML. Compiler warnings are saved under `results/build_logs/` instead of filling the terminal. To run the policy/trace jobs in parallel, use `PARALLEL_RUNS=1` before the command; this uses more CPU and memory.
 
-If a trace has no post-warmup L1D misses, use `STRESS_CACHE=1` for a controlled cache-stress comparison. This applies the same L1D (16 sets × 4 ways) and LLC (256 sets × 4 ways) geometry to every policy; it does not invent results or compare different hardware configurations.
+If a trace has no post-warmup L1D misses, use `STRESS_CACHE=1` for a controlled diagnostic comparison. This applies the same tiny L1D (1 set × 1 way) and LLC (4 sets × 1 way) geometry to every policy; it does not invent results or compare different hardware configurations.
 
 ## Deliverables
 
