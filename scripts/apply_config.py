@@ -28,7 +28,13 @@ def main():
         # the replacement decision visible in a compact, reproducible test.
         data["L1D"]["sets"], data["L1D"]["ways"] = 1, 1
         # DRRIP's built-in set-sampling logic requires at least 8 LLC sets.
-        data["LLC"]["sets"], data["LLC"]["ways"] = 8, 1
+        # Keep enough sets for DRRIP sampling, but use multiple ways so the
+        # replacement algorithms have an actual victim choice to make.
+        data["LLC"]["sets"], data["LLC"]["ways"] = 64, 4
+        # Isolate replacement behavior: prefetchers otherwise create the only
+        # LLC traffic in the available short traces and hide demand effects.
+        data["L1D"]["prefetcher"] = "no"
+        data["L2C"]["prefetcher"] = "no"
     out=pathlib.Path(args.out); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"out":str(out),"llc_path":path,"policy":obj.get("replacement")},indent=2))
 

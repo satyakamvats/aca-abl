@@ -48,7 +48,7 @@ bash scripts/build_and_run_matrix.sh \
 
 This builds DRRIP, LRU, SRRIP, SHiP-PC, PACMan-M, PACMan-H and PACMan-HM as separate executables, then runs every policy on every trace supplied to the command and refreshes one combined comparison HTML. Compiler warnings are saved under `results/build_logs/` instead of filling the terminal. To run the policy/trace jobs in parallel, use `PARALLEL_RUNS=1` before the command; this uses more CPU and memory.
 
-If a trace has no post-warmup L1D misses, use `STRESS_CACHE=1` for a controlled diagnostic comparison. This applies the same tiny L1D (1 set × 1 way) and LLC (8 sets × 1 way) geometry to every policy; the LLC minimum of 8 sets is required by ChampSim's DRRIP set-sampling logic.
+If a trace has no post-warmup L1D misses, use `STRESS_CACHE=1` for a controlled diagnostic comparison. This applies the same tiny L1D (1 set × 1 way) and a multi-way LLC (64 sets × 4 ways) to every policy, and disables L1D/L2 prefetching so demand replacement behavior is observable. The LLC has multiple ways intentionally, so policies have a real victim choice.
 
 ## Deliverables
 
