@@ -37,6 +37,14 @@ bash scripts/run_and_report.sh p09_lru_gcc traces/SPEC17/602.gcc_s-1850B.champsi
 
 The runner saves the raw log under `results/runs/`, creates a per-run HTML report there, and refreshes `results/run_report.html` with an IPC comparison chart for every completed log. Use a different label for each policy or trace, such as `baseline_gcc`, `p09_srrip_gcc`, or `p09_ship_gcc`. The default window is 1,000,000 warm-up instructions and 5,000,000 simulation instructions; override it with `WARMUP_INSTRUCTIONS` and `SIMULATION_INSTRUCTIONS` if the assignment run rule changes.
 
+To build and run the complete seven-policy comparison on the same trace, use one command:
+
+```bash
+bash scripts/build_and_run_matrix.sh traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz
+```
+
+This builds DRRIP, LRU, SRRIP, SHiP-PC, PACMan-M, PACMan-H and PACMan-HM as separate executables, runs them sequentially with identical windows, and refreshes the comparison HTML. It can take several minutes because each policy is compiled and simulated separately.
+
 ## Deliverables
 
 - `S5CSPE04_ABL2_1SI24CS157_Satyakam_Vats.pdf` is generated as a searchable combined submission pack.
