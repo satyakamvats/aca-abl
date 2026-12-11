@@ -22,7 +22,9 @@ mkdir -p "$ROOT/configs/generated" "$CHAMPSIM/bin" "$ROOT/results/build_logs"
 
 if [[ "$STRESS_CACHE" == "1" ]]; then
   BASELINE_CONFIG="$ROOT/configs/generated/1C.fullBW.baseline.stress.json"
-  "$PYWIN" "$ROOT/scripts/apply_config.py" --baseline "$CHAMPSIM/dpc4/1C.fullBW.baseline.json" --policy baseline --stress --out "$BASELINE_CONFIG" >/dev/null
+  stress_args=()
+  if [[ "${STRESS_KEEP_PREFETCH:-0}" == "1" ]]; then stress_args+=(--keep-prefetch); fi
+  "$PYWIN" "$ROOT/scripts/apply_config.py" --baseline "$CHAMPSIM/dpc4/1C.fullBW.baseline.json" --policy baseline --stress "${stress_args[@]}" --out "$BASELINE_CONFIG" >/dev/null
 else
   BASELINE_CONFIG="$CHAMPSIM/dpc4/1C.fullBW.baseline.json"
 fi
@@ -34,7 +36,9 @@ for policy in "${POLICIES[@]}"; do
   else
     if [[ "$STRESS_CACHE" == "1" ]]; then
       config="$ROOT/configs/generated/1C.fullBW.p09_${policy}.stress.json"
-      "$PYWIN" "$ROOT/scripts/apply_config.py" --baseline "$CHAMPSIM/dpc4/1C.fullBW.baseline.json" --policy "$policy" --stress --out "$config" >/dev/null
+      stress_args=()
+      if [[ "${STRESS_KEEP_PREFETCH:-0}" == "1" ]]; then stress_args+=(--keep-prefetch); fi
+      "$PYWIN" "$ROOT/scripts/apply_config.py" --baseline "$CHAMPSIM/dpc4/1C.fullBW.baseline.json" --policy "$policy" --stress "${stress_args[@]}" --out "$config" >/dev/null
     else
       config="$ROOT/configs/generated/1C.fullBW.p09_${policy}.json"
       "$PYWIN" "$ROOT/scripts/apply_config.py" --baseline "$CHAMPSIM/dpc4/1C.fullBW.baseline.json" --policy "$policy" --out "$config" >/dev/null
