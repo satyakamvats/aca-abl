@@ -40,10 +40,13 @@ The runner saves the raw log under `results/runs/`, creates a per-run HTML repor
 To build and run the complete seven-policy comparison on the same trace, use one command:
 
 ```bash
-bash scripts/build_and_run_matrix.sh traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz
+bash scripts/build_and_run_matrix.sh \
+  traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz \
+  traces/SPEC17/600.perlbench_s-1273B.champsimtrace.xz \
+  traces/SPEC17/603.bwaves_s-1080B.champsimtrace.xz
 ```
 
-This builds DRRIP, LRU, SRRIP, SHiP-PC, PACMan-M, PACMan-H and PACMan-HM as separate executables, runs them sequentially with identical windows, and refreshes the comparison HTML. Compiler warnings are saved under `results/build_logs/` instead of filling the terminal. To run the simulations in parallel after building, use `PARALLEL_RUNS=1` before the command; this uses more CPU and memory.
+This builds DRRIP, LRU, SRRIP, SHiP-PC, PACMan-M, PACMan-H and PACMan-HM as separate executables, then runs every policy on every trace supplied to the command and refreshes one combined comparison HTML. Compiler warnings are saved under `results/build_logs/` instead of filling the terminal. To run the policy/trace jobs in parallel, use `PARALLEL_RUNS=1` before the command; this uses more CPU and memory.
 
 ## Deliverables
 

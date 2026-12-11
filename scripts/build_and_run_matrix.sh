@@ -3,12 +3,16 @@ set -euo pipefail
 
 # Build and run DRRIP, LRU, SRRIP, SHiP-PC and PACMan M/H/HM on one trace.
 # Usage from MSYS2 UCRT64:
-# bash /d/ACA-P09/scripts/build_and_run_matrix.sh traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz
+# bash /d/ACA-P09/scripts/build_and_run_matrix.sh traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz [more traces ...]
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CHAMPSIM="$ROOT/external/ChampSim"
 PYWIN="${PYWIN:-$ROOT/.venv/Scripts/python.exe}"
-TRACE="${1:-traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz}"
+if [[ "$#" -gt 0 ]]; then
+  TRACES=("$@")
+else
+  TRACES=("traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz")
+fi
 POLICIES=(baseline lru srrip ship pacman_m pacman_h pacman_hm)
 
 export MSYSTEM=UCRT64
@@ -36,16 +40,21 @@ done
 
 run_one() {
   local policy="$1"
+  local trace="$2"
+  local trace_id
+  trace_id="$(basename "$trace" .champsimtrace.xz)"
   echo "=== RUNNING $policy ==="
-  REPORT_OVERALL=0 bash "$ROOT/scripts/run_and_report.sh" "${policy}_gcc" "$TRACE" "$CHAMPSIM/bin/matrix_${policy}"
+  REPORT_OVERALL=0 bash "$ROOT/scripts/run_and_report.sh" "${policy}_${trace_id}" "$trace" "$CHAMPSIM/bin/matrix_${policy}"
 }
 
 if [[ "${PARALLEL_RUNS:-0}" == "1" ]]; then
-  echo "Running policies in parallel; this uses more CPU and memory."
+  echo "Running policy/trace jobs in parallel; this uses more CPU and memory."
   pids=()
-  for policy in "${POLICIES[@]}"; do
-    run_one "$policy" &
-    pids+=("$!")
+  for trace in "${TRACES[@]}"; do
+    for policy in "${POLICIES[@]}"; do
+      run_one "$policy" "$trace" &
+      pids+=("$!")
+    done
   done
   failed=0
   for pid in "${pids[@]}"; do
@@ -56,15 +65,20 @@ if [[ "${PARALLEL_RUNS:-0}" == "1" ]]; then
     exit 1
   fi
 else
-  for policy in "${POLICIES[@]}"; do
-    run_one "$policy"
+  for trace in "${TRACES[@]}"; do
+    for policy in "${POLICIES[@]}"; do
+      run_one "$policy" "$trace"
+    done
   done
 fi
 
 labels=""
-for policy in "${POLICIES[@]}"; do
-  [[ -n "$labels" ]] && labels+="," || true
-  labels+="${policy}_gcc"
+for trace in "${TRACES[@]}"; do
+  trace_id="$(basename "$trace" .champsimtrace.xz)"
+  for policy in "${POLICIES[@]}"; do
+    [[ -n "$labels" ]] && labels+="," || true
+    labels+="${policy}_${trace_id}"
+  done
 done
 python3 "$ROOT/scripts/generate_run_report.py" --runs-dir "$ROOT/results/runs" --labels "$labels" --output "$ROOT/results/run_report.html" >/dev/null
 
