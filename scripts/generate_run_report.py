@@ -14,10 +14,23 @@ def parse_log(path):
     useless = re.findall(r"P09_USELESS_PREFETCH_EVICTIONS\s+(\d+)", text)
     duration = re.findall(r"Simulation time:\s*([^\)]+)", text)
     ipc, instructions, cycles = sim[-1] if sim else ("—", "—", "—")
-    return {"label": path.stem, "status": "COMPLETED" if "ChampSim completed all CPUs" in text else "CHECK LOG",
+    def cache_stats(name):
+        pattern = rf"cpu0->{name} TOTAL\s+ACCESS:\s+(\d+)\s+HIT:\s+(\d+)\s+MISS:\s+(\d+)"
+        match = re.search(pattern, text)
+        return tuple(map(int, match.groups())) if match else (None, None, None)
+
+    l1d_access, l1d_hit, l1d_miss = cache_stats("cpu0_L1D")
+    llc_access, llc_hit, llc_miss = cache_stats("LLC")
+    policy_names = {"baseline": "Baseline (DRRIP)", "lru": "LRU", "srrip": "SRRIP", "ship": "SHiP", "pacman_m": "PACMan-M", "pacman_h": "PACMan-H", "pacman_hm": "PACMan-HM"}
+    policy_key, _, workload = path.stem.partition("_")
+    policy = policy_names.get(policy_key, policy_key.replace("_", " ").title())
+    workload = workload.replace("_", " ") or path.stem
+    return {"label": path.stem, "policy": policy, "workload": workload,
+            "status": "COMPLETED" if "ChampSim completed all CPUs" in text else "CHECK LOG",
             "trace": trace[-1] if trace else "not found", "ipc": float(ipc) if ipc != "—" else None,
             "ipc_text": ipc, "instructions": instructions, "cycles": cycles,
             "fills": fills[-1] if fills else "—", "useless": useless[-1] if useless else "—",
+            "l1d_miss": l1d_miss if l1d_miss is not None else "—", "llc_miss": llc_miss if llc_miss is not None else "—",
             "time": duration[-1].strip() if duration else "—", "tail": text[-5000:]}
 
 
@@ -28,16 +41,18 @@ def report(logs):
         f'<div class="barrow"><span>{html.escape(x["label"])}</span><div class="bar" style="width:{max(3, x["ipc"] / maximum * 100):.1f}%"></div><b>{x["ipc_text"]}</b></div>'
         for x in valid
     ) or '<p>No completed IPC result is available yet.</p>'
-    rows = "".join("<tr>" + "".join(f"<td>{html.escape(str(x[k]))}</td>" for k in ("label", "status", "trace", "ipc_text", "instructions", "cycles", "fills", "useless", "time")) + "</tr>" for x in logs)
+    rows = "".join("<tr>" + "".join(f"<td>{html.escape(str(x[k]))}</td>" for k in ("policy", "workload", "status", "ipc_text", "instructions", "cycles", "l1d_miss", "llc_miss", "fills", "useless", "time")) + "</tr>" for x in logs)
     latest = logs[-1] if logs else {"status":"—","ipc_text":"—","instructions":"—","cycles":"—","fills":"—","useless":"—","tail":""}
-    cards = "".join(f'<div class="card"><small>{a}</small><strong>{html.escape(str(b))}</strong></div>' for a,b in (("Status",latest["status"]),("IPC",latest["ipc_text"]),("Instructions",latest["instructions"]),("Cycles",latest["cycles"]),("Prefetch fills",latest["fills"]),("Useless evictions",latest["useless"])))
-    table = rows or '<tr><td colspan="9">No logs found.</td></tr>'
-    return f'''<!doctype html><html><head><meta charset="utf-8"><title>P09 ChampSim Run Report</title>
-<style>body{{font-family:Segoe UI,Arial;max-width:1200px;margin:30px auto;padding:0 20px;background:#f4f6f8;color:#17202a}}h1{{color:#123b5d}}h2{{border-bottom:2px solid #d7e2ea;padding-bottom:6px;margin-top:28px}}.cards{{display:flex;flex-wrap:wrap;gap:12px}}.card{{background:white;border-radius:8px;padding:14px 18px;min-width:145px;box-shadow:0 1px 4px #ccd3d8}}small{{display:block;color:#62727d}}strong{{display:block;font-size:23px;margin-top:5px}}table{{border-collapse:collapse;width:100%;background:white;font-size:13px}}th,td{{border:1px solid #d8e0e6;padding:8px;text-align:left;vertical-align:top}}th{{background:#1f5d85;color:white}}tr:nth-child(even){{background:#f8fbfd}}.barrow{{display:flex;align-items:center;gap:10px;margin:9px 0}}.barrow span{{width:220px;font-family:Consolas,monospace}}.bar{{height:20px;background:#2f80b7;border-radius:3px;min-width:3px}}pre{{white-space:pre-wrap;background:#17202a;color:#e8f1f5;padding:15px;border-radius:6px;max-height:420px;overflow:auto}}.note{{background:#fff8df;border-left:5px solid #e0ad2f;padding:12px 15px}}</style></head><body>
-<h1>P09 ChampSim Run Report</h1><p>Generated automatically after the latest run.</p><div class="cards">{cards}</div>
-<h2>IPC comparison</h2>{bars}<h2>All recorded runs</h2><table><tr><th>Run</th><th>Status</th><th>Trace</th><th>IPC</th><th>Instructions</th><th>Cycles</th><th>Prefetch fills</th><th>Useless evictions</th><th>Time</th></tr>{table}</table>
-<h2>How to interpret this</h2><div class="note">Higher IPC means more instructions completed per cycle. Fair comparisons use the same trace, warm-up, simulation length and configuration. A performance claim requires the DRRIP baseline and matching policy runs.</div>
-<h2>Latest raw output tail</h2><pre>{html.escape(latest["tail"])}</pre></body></html>'''
+    cards = "".join(f'<div class="card"><small>{a}</small><strong>{html.escape(str(b))}</strong></div>' for a,b in (("Latest status",latest["status"]),("Latest IPC",latest["ipc_text"]),("Instructions",latest["instructions"]),("Cycles",latest["cycles"]),("L1D misses",latest.get("l1d_miss","—")),("LLC misses",latest.get("llc_miss","—"))))
+    table = rows or '<tr><td colspan="11">No logs found.</td></tr>'
+    same_ipc = len({x["ipc_text"] for x in valid}) == 1 if valid else False
+    note = "All completed policies have the same IPC in this workload." if same_ipc else "IPC differs across at least some policies in this workload."
+    return f'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P09 ChampSim Comparison Dashboard</title>
+<style>body{{font-family:Segoe UI,Arial,sans-serif;max-width:1400px;margin:0 auto;padding:28px;background:linear-gradient(135deg,#eef5fb,#f8fafc);color:#17202a}}h1{{color:#123b5d;margin-bottom:4px}}h2{{color:#174d72;border-bottom:2px solid #d7e2ea;padding-bottom:8px;margin-top:30px}}.subtitle{{color:#607080;margin-top:0}}.cards{{display:flex;flex-wrap:wrap;gap:14px}}.card{{background:#fff;border-radius:12px;padding:16px 20px;min-width:145px;box-shadow:0 3px 12px #cdd8e2}}small{{display:block;color:#62727d;font-size:12px}}strong{{display:block;font-size:24px;margin-top:6px;color:#123b5d}}.note{{background:#fff8df;border-left:6px solid #e0ad2f;padding:14px 16px;border-radius:6px;line-height:1.5}}.barrow{{display:grid;grid-template-columns:170px minmax(100px,1fr) 70px;align-items:center;gap:12px;margin:10px 0}}.barrow span{{font-weight:600}}.bar{{height:24px;background:linear-gradient(90deg,#247bb0,#53a9d5);border-radius:5px;min-width:4px}}table{{border-collapse:separate;border-spacing:0;width:100%;background:#fff;font-size:13px;box-shadow:0 2px 10px #d5dee6;overflow:hidden;border-radius:8px}}th,td{{border-bottom:1px solid #e1e8ee;padding:10px;text-align:left;vertical-align:top}}th{{background:#1f5d85;color:#fff;position:sticky;top:0}}tr:nth-child(even){{background:#f7fbfe}}.badge{{font-weight:700;color:#14734b}}pre{{white-space:pre-wrap;background:#17202a;color:#e8f1f5;padding:15px;border-radius:8px;max-height:360px;overflow:auto}}@media(max-width:800px){{.barrow{{grid-template-columns:130px 1fr 55px}}table{{font-size:11px}}th,td{{padding:6px}}}}</style></head><body>
+<h1>P09 ChampSim Comparison Dashboard</h1><p class="subtitle">Automatic summary of the latest ChampSim workload and policy runs.</p><div class="cards">{cards}</div>
+<h2>Performance comparison</h2><div class="note">{html.escape(note)} Higher IPC is better. Compare policies only when trace, cache configuration, warm-up, and simulation length are identical.</div>{bars}
+<h2>Readable results table</h2><table><tr><th>Policy</th><th>Workload</th><th>Status</th><th>IPC</th><th>Instructions</th><th>Cycles</th><th>L1D misses</th><th>LLC misses</th><th>Prefetch fills</th><th>Useless evictions</th><th>Time</th></tr>{table}</table>
+<h2>Technical details</h2><details><summary>Show latest raw simulator output</summary><pre>{html.escape(latest["tail"])}</pre></details></body></html>'''
 
 
 def main():

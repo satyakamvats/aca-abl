@@ -1,82 +1,72 @@
-<!doctype html><html><head><meta charset="utf-8"><title>P09 ChampSim Run Report</title>
-<style>body{font-family:Segoe UI,Arial;max-width:1200px;margin:30px auto;padding:0 20px;background:#f4f6f8;color:#17202a}h1{color:#123b5d}h2{border-bottom:2px solid #d7e2ea;padding-bottom:6px;margin-top:28px}.cards{display:flex;flex-wrap:wrap;gap:12px}.card{background:white;border-radius:8px;padding:14px 18px;min-width:145px;box-shadow:0 1px 4px #ccd3d8}small{display:block;color:#62727d}strong{display:block;font-size:23px;margin-top:5px}table{border-collapse:collapse;width:100%;background:white;font-size:13px}th,td{border:1px solid #d8e0e6;padding:8px;text-align:left;vertical-align:top}th{background:#1f5d85;color:white}tr:nth-child(even){background:#f8fbfd}.barrow{display:flex;align-items:center;gap:10px;margin:9px 0}.barrow span{width:220px;font-family:Consolas,monospace}.bar{height:20px;background:#2f80b7;border-radius:3px;min-width:3px}pre{white-space:pre-wrap;background:#17202a;color:#e8f1f5;padding:15px;border-radius:6px;max-height:420px;overflow:auto}.note{background:#fff8df;border-left:5px solid #e0ad2f;padding:12px 15px}</style></head><body>
-<h1>P09 ChampSim Run Report</h1><p>Generated automatically after the latest run.</p><div class="cards"><div class="card"><small>Status</small><strong>COMPLETED</strong></div><div class="card"><small>IPC</small><strong>2.769</strong></div><div class="card"><small>Instructions</small><strong>5000002</strong></div><div class="card"><small>Cycles</small><strong>1805539</strong></div><div class="card"><small>Prefetch fills</small><strong>2</strong></div><div class="card"><small>Useless evictions</small><strong>0</strong></div></div>
-<h2>IPC comparison</h2><div class="barrow"><span>baseline_gcc</span><div class="bar" style="width:100.0%"></div><b>2.769</b></div><div class="barrow"><span>lru_gcc</span><div class="bar" style="width:100.0%"></div><b>2.769</b></div><div class="barrow"><span>pacman_h_gcc</span><div class="bar" style="width:100.0%"></div><b>2.769</b></div><div class="barrow"><span>pacman_hm_gcc</span><div class="bar" style="width:100.0%"></div><b>2.769</b></div><div class="barrow"><span>pacman_m_gcc</span><div class="bar" style="width:100.0%"></div><b>2.769</b></div><div class="barrow"><span>ship_gcc</span><div class="bar" style="width:100.0%"></div><b>2.769</b></div><div class="barrow"><span>srrip_gcc</span><div class="bar" style="width:100.0%"></div><b>2.769</b></div><h2>All recorded runs</h2><table><tr><th>Run</th><th>Status</th><th>Trace</th><th>IPC</th><th>Instructions</th><th>Cycles</th><th>Prefetch fills</th><th>Useless evictions</th><th>Time</th></tr><tr><td>baseline_gcc</td><td>COMPLETED</td><td>traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz</td><td>2.769</td><td>5000002</td><td>1805539</td><td>—</td><td>—</td><td>00 hr 00 min 36 sec</td></tr><tr><td>lru_gcc</td><td>COMPLETED</td><td>traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz</td><td>2.769</td><td>5000002</td><td>1805539</td><td>2</td><td>0</td><td>00 hr 00 min 37 sec</td></tr><tr><td>pacman_h_gcc</td><td>COMPLETED</td><td>traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz</td><td>2.769</td><td>5000002</td><td>1805539</td><td>2</td><td>0</td><td>00 hr 00 min 35 sec</td></tr><tr><td>pacman_hm_gcc</td><td>COMPLETED</td><td>traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz</td><td>2.769</td><td>5000002</td><td>1805539</td><td>2</td><td>0</td><td>00 hr 00 min 35 sec</td></tr><tr><td>pacman_m_gcc</td><td>COMPLETED</td><td>traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz</td><td>2.769</td><td>5000002</td><td>1805539</td><td>2</td><td>0</td><td>00 hr 00 min 36 sec</td></tr><tr><td>ship_gcc</td><td>COMPLETED</td><td>traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz</td><td>2.769</td><td>5000002</td><td>1805539</td><td>2</td><td>0</td><td>00 hr 00 min 36 sec</td></tr><tr><td>srrip_gcc</td><td>COMPLETED</td><td>traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz</td><td>2.769</td><td>5000002</td><td>1805539</td><td>2</td><td>0</td><td>00 hr 00 min 35 sec</td></tr></table>
-<h2>How to interpret this</h2><div class="note">Higher IPC means more instructions completed per cycle. Fair comparisons use the same trace, warm-up, simulation length and configuration. A performance claim requires the DRRIP baseline and matching policy runs.</div>
-<h2>Latest raw output tail</h2><pre>gcc_s-1850B.champsimtrace.xz&quot;)
-*** Reached end of trace: (0, &quot;traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz&quot;)
-*** Reached end of trace: (0, &quot;traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz&quot;)
-*** Reached end of trace: (0, &quot;traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz&quot;)
-*** Reached end of trace: (0, &quot;traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz&quot;)
-*** Reached end of trace: (0, &quot;traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz&quot;)
-*** Reached end of trace: (0, &quot;traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz&quot;)
-*** Reached end of trace: (0, &quot;traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz&quot;)
-*** Reached end of trace: (0, &quot;traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz&quot;)
-*** Reached end of trace: (0, &quot;traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz&quot;)
-*** Reached end of trace: (0, &quot;traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz&quot;)
-*** Reached end of trace: (0, &quot;traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz&quot;)
-Simulation finished CPU 0 instructions: 5000002 cycles: 1805539 cumulative IPC: 2.769 (Simulation time: 00 hr 00 min 35 sec)
-Simulation complete CPU 0 instructions: 5000002 cycles: 1805539 cumulative IPC: 2.769 (Simulation time: 00 hr 00 min 35 sec)
-
-ChampSim completed all CPUs
-
-=== Simulation ===
-CPU 0 runs traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz
-
-Region of Interest Statistics
-
-CPU 0 cumulative IPC: 2.769 instructions: 5000002 cycles: 1805539
-CPU 0 Branch Prediction Accuracy: 94.12% MPKI: 13.89 Average ROB Occupancy at Mispredict: 48
-Branch type MPKI
-BRANCH_DIRECT_JUMP: 0
-BRANCH_INDIRECT: 0
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P09 ChampSim Comparison Dashboard</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:1400px;margin:0 auto;padding:28px;background:linear-gradient(135deg,#eef5fb,#f8fafc);color:#17202a}h1{color:#123b5d;margin-bottom:4px}h2{color:#174d72;border-bottom:2px solid #d7e2ea;padding-bottom:8px;margin-top:30px}.subtitle{color:#607080;margin-top:0}.cards{display:flex;flex-wrap:wrap;gap:14px}.card{background:#fff;border-radius:12px;padding:16px 20px;min-width:145px;box-shadow:0 3px 12px #cdd8e2}small{display:block;color:#62727d;font-size:12px}strong{display:block;font-size:24px;margin-top:6px;color:#123b5d}.note{background:#fff8df;border-left:6px solid #e0ad2f;padding:14px 16px;border-radius:6px;line-height:1.5}.barrow{display:grid;grid-template-columns:170px minmax(100px,1fr) 70px;align-items:center;gap:12px;margin:10px 0}.barrow span{font-weight:600}.bar{height:24px;background:linear-gradient(90deg,#247bb0,#53a9d5);border-radius:5px;min-width:4px}table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;font-size:13px;box-shadow:0 2px 10px #d5dee6;overflow:hidden;border-radius:8px}th,td{border-bottom:1px solid #e1e8ee;padding:10px;text-align:left;vertical-align:top}th{background:#1f5d85;color:#fff;position:sticky;top:0}tr:nth-child(even){background:#f7fbfe}.badge{font-weight:700;color:#14734b}pre{white-space:pre-wrap;background:#17202a;color:#e8f1f5;padding:15px;border-radius:8px;max-height:360px;overflow:auto}@media(max-width:800px){.barrow{grid-template-columns:130px 1fr 55px}table{font-size:11px}th,td{padding:6px}}</style></head><body>
+<h1>P09 ChampSim Comparison Dashboard</h1><p class="subtitle">Automatic summary of the latest ChampSim workload and policy runs.</p><div class="cards"><div class="card"><small>Latest status</small><strong>COMPLETED</strong></div><div class="card"><small>Latest IPC</small><strong>2.326</strong></div><div class="card"><small>Instructions</small><strong>1000005</strong></div><div class="card"><small>Cycles</small><strong>429974</strong></div><div class="card"><small>L1D misses</small><strong>226697</strong></div><div class="card"><small>LLC misses</small><strong>22</strong></div></div>
+<h2>Performance comparison</h2><div class="note">All completed policies have the same IPC in this workload. Higher IPC is better. Compare policies only when trace, cache configuration, warm-up, and simulation length are identical.</div><div class="barrow"><span>baseline_602.gcc_s-1850B</span><div class="bar" style="width:100.0%"></div><b>2.326</b></div><div class="barrow"><span>lru_602.gcc_s-1850B</span><div class="bar" style="width:100.0%"></div><b>2.326</b></div><div class="barrow"><span>pacman_h_602.gcc_s-1850B</span><div class="bar" style="width:100.0%"></div><b>2.326</b></div><div class="barrow"><span>pacman_hm_602.gcc_s-1850B</span><div class="bar" style="width:100.0%"></div><b>2.326</b></div><div class="barrow"><span>pacman_m_602.gcc_s-1850B</span><div class="bar" style="width:100.0%"></div><b>2.326</b></div><div class="barrow"><span>ship_602.gcc_s-1850B</span><div class="bar" style="width:100.0%"></div><b>2.326</b></div><div class="barrow"><span>srrip_602.gcc_s-1850B</span><div class="bar" style="width:100.0%"></div><b>2.326</b></div>
+<h2>Readable results table</h2><table><tr><th>Policy</th><th>Workload</th><th>Status</th><th>IPC</th><th>Instructions</th><th>Cycles</th><th>L1D misses</th><th>LLC misses</th><th>Prefetch fills</th><th>Useless evictions</th><th>Time</th></tr><tr><td>Baseline (DRRIP)</td><td>602.gcc s-1850B</td><td>COMPLETED</td><td>2.326</td><td>1000005</td><td>429974</td><td>226697</td><td>22</td><td>—</td><td>—</td><td>00 hr 00 min 06 sec</td></tr><tr><td>LRU</td><td>602.gcc s-1850B</td><td>COMPLETED</td><td>2.326</td><td>1000005</td><td>429974</td><td>226697</td><td>22</td><td>34</td><td>26</td><td>00 hr 00 min 06 sec</td></tr><tr><td>Pacman</td><td>h 602.gcc s-1850B</td><td>COMPLETED</td><td>2.326</td><td>1000005</td><td>429974</td><td>226697</td><td>22</td><td>34</td><td>26</td><td>00 hr 00 min 06 sec</td></tr><tr><td>Pacman</td><td>hm 602.gcc s-1850B</td><td>COMPLETED</td><td>2.326</td><td>1000005</td><td>429974</td><td>226697</td><td>22</td><td>34</td><td>26</td><td>00 hr 00 min 06 sec</td></tr><tr><td>Pacman</td><td>m 602.gcc s-1850B</td><td>COMPLETED</td><td>2.326</td><td>1000005</td><td>429974</td><td>226697</td><td>22</td><td>34</td><td>26</td><td>00 hr 00 min 06 sec</td></tr><tr><td>SHiP</td><td>602.gcc s-1850B</td><td>COMPLETED</td><td>2.326</td><td>1000005</td><td>429974</td><td>226697</td><td>22</td><td>34</td><td>26</td><td>00 hr 00 min 07 sec</td></tr><tr><td>SRRIP</td><td>602.gcc s-1850B</td><td>COMPLETED</td><td>2.326</td><td>1000005</td><td>429974</td><td>226697</td><td>22</td><td>34</td><td>26</td><td>00 hr 00 min 06 sec</td></tr></table>
+<h2>Technical details</h2><details><summary>Show latest raw simulator output</summary><pre>CH_INDIRECT: 0
 BRANCH_CONDITIONAL: 0
 BRANCH_DIRECT_CALL: 0
 BRANCH_INDIRECT_CALL: 0
 BRANCH_RETURN: 13.89
 
-cpu0-&gt;cpu0_L1I TOTAL        ACCESS:         10 HIT:         10 MISS:          0 MSHR_MERGE:          0
-cpu0-&gt;cpu0_L1I LOAD         ACCESS:         10 HIT:         10 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_L2C TOTAL        ACCESS:     108474 HIT:     108452 MISS:         22 MSHR_MERGE:          0
+cpu0-&gt;cpu0_L2C LOAD         ACCESS:      77777 HIT:      77777 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_L2C RFO          ACCESS:      11286 HIT:      11286 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_L2C PREFETCH     ACCESS:       5651 HIT:       5629 MISS:         22 MSHR_MERGE:          0
+cpu0-&gt;cpu0_L2C WRITE        ACCESS:      13760 HIT:      13760 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_L2C TRANSLATION  ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_L2C PREFETCH REQUESTED:         22 ISSUED:         22 USEFUL:          0 USELESS:          0
+cpu0-&gt;cpu0_L2C AVERAGE MISS LATENCY: - cycles
+cpu0-&gt;cpu0_L1I TOTAL        ACCESS:          4 HIT:          4 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_L1I LOAD         ACCESS:          4 HIT:          4 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_L1I RFO          ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_L1I PREFETCH     ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_L1I WRITE        ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_L1I TRANSLATION  ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_L1I PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
 cpu0-&gt;cpu0_L1I AVERAGE MISS LATENCY: - cycles
-cpu0-&gt;cpu0_L1D TOTAL        ACCESS:    1249999 HIT:    1249999 MISS:          0 MSHR_MERGE:          0
-cpu0-&gt;cpu0_L1D LOAD         ACCESS:     763882 HIT:     763882 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_L1D TOTAL        ACCESS:     277057 HIT:      50360 MISS:     226697 MSHR_MERGE:     129400
+cpu0-&gt;cpu0_L1D LOAD         ACCESS:     160940 HIT:      36030 MISS:     124910 MSHR_MERGE:      47131
 cpu0-&gt;cpu0_L1D RFO          ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
-cpu0-&gt;cpu0_L1D PREFETCH     ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
-cpu0-&gt;cpu0_L1D WRITE        ACCESS:     486117 HIT:     486117 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_L1D PREFETCH     ACCESS:      18894 HIT:       5220 MISS:      13674 MSHR_MERGE:       8046
+cpu0-&gt;cpu0_L1D WRITE        ACCESS:      97223 HIT:       9110 MISS:      88113 MSHR_MERGE:      74223
 cpu0-&gt;cpu0_L1D TRANSLATION  ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
-cpu0-&gt;cpu0_L1D PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
-cpu0-&gt;cpu0_L1D AVERAGE MISS LATENCY: - cycles
-cpu0-&gt;cpu0_ITLB TOTAL        ACCESS:          7 HIT:          7 MISS:          0 MSHR_MERGE:          0
-cpu0-&gt;cpu0_ITLB LOAD         ACCESS:          7 HIT:          7 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_L1D PREFETCH REQUESTED:      18887 ISSUED:      18886 USEFUL:       4182 USELESS:       1446
+cpu0-&gt;cpu0_L1D AVERAGE MISS LATENCY: 7.878 cycles
+cpu0-&gt;cpu0_ITLB TOTAL        ACCESS:          3 HIT:          3 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_ITLB LOAD         ACCESS:          3 HIT:          3 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_ITLB RFO          ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_ITLB PREFETCH     ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_ITLB WRITE        ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_ITLB TRANSLATION  ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_ITLB PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
 cpu0-&gt;cpu0_ITLB AVERAGE MISS LATENCY: - cycles
-cpu0-&gt;cpu0_DTLB TOTAL        ACCESS:    1111113 HIT:    1111113 MISS:          0 MSHR_MERGE:          0
-cpu0-&gt;cpu0_DTLB LOAD         ACCESS:    1111113 HIT:    1111113 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_DTLB TOTAL        ACCESS:     249568 HIT:     249568 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;cpu0_DTLB LOAD         ACCESS:     249568 HIT:     249568 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_DTLB RFO          ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_DTLB PREFETCH     ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_DTLB WRITE        ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_DTLB TRANSLATION  ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
 cpu0-&gt;cpu0_DTLB PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
 cpu0-&gt;cpu0_DTLB AVERAGE MISS LATENCY: - cycles
+cpu0-&gt;LLC TOTAL        ACCESS:         22 HIT:          0 MISS:         22 MSHR_MERGE:          0
+cpu0-&gt;LLC LOAD         ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;LLC RFO          ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;LLC PREFETCH     ACCESS:         22 HIT:          0 MISS:         22 MSHR_MERGE:          0
+cpu0-&gt;LLC WRITE        ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;LLC TRANSLATION  ACCESS:          0 HIT:          0 MISS:          0 MSHR_MERGE:          0
+cpu0-&gt;LLC PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
+cpu0-&gt;LLC AVERAGE MISS LATENCY: - cycles
 
 DRAM Statistics
 
 Channel 0 RQ ROW_BUFFER_HIT:          0
-  ROW_BUFFER_MISS:          0
+  ROW_BUFFER_MISS:         22
   AVG DBUS CONGESTED CYCLE: -
 Channel 0 WQ ROW_BUFFER_HIT:          0
   ROW_BUFFER_MISS:          0
   FULL:          0
-Channel 0 REFRESHES ISSUED:        151
-P09_PREFETCH_FILL_COUNT 2
-P09_USELESS_PREFETCH_EVICTIONS 0
-</pre></body></html>
+Channel 0 REFRESHES ISSUED:         36
+P09_PREFETCH_FILL_COUNT 34
+P09_USELESS_PREFETCH_EVICTIONS 26
+</pre></details></body></html>
