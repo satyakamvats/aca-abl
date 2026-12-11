@@ -43,7 +43,7 @@ To build and run the complete seven-policy comparison on the same trace, use one
 bash scripts/build_and_run_matrix.sh traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz
 ```
 
-This builds DRRIP, LRU, SRRIP, SHiP-PC, PACMan-M, PACMan-H and PACMan-HM as separate executables, runs them sequentially with identical windows, and refreshes the comparison HTML. It can take several minutes because each policy is compiled and simulated separately.
+This builds DRRIP, LRU, SRRIP, SHiP-PC, PACMan-M, PACMan-H and PACMan-HM as separate executables, runs them sequentially with identical windows, and refreshes the comparison HTML. Compiler warnings are saved under `results/build_logs/` instead of filling the terminal. To run the simulations in parallel after building, use `PARALLEL_RUNS=1` before the command; this uses more CPU and memory.
 
 ## Deliverables
 

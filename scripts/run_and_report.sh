@@ -17,13 +17,16 @@ mkdir -p "$RUNS"
 LOG="$RUNS/$LABEL.log"
 HTML="$RUNS/$LABEL.html"
 OVERALL="$ROOT/results/run_report.html"
+REPORT_OVERALL="${REPORT_OVERALL:-1}"
 export MSYSTEM=UCRT64
 export PATH="/ucrt64/bin:/usr/bin:$PATH"
 cd "$CHAMPSIM"
 echo "Running $LABEL"
 "$BINARY" --warmup-instructions "$WARMUP" --simulation-instructions "$SIM" "$TRACE" > "$LOG" 2>&1
 python3 "$ROOT/scripts/generate_run_report.py" --runs-dir "$RUNS" --input "$LOG" --output "$HTML" >/dev/null
-python3 "$ROOT/scripts/generate_run_report.py" --runs-dir "$RUNS" --output "$OVERALL" >/dev/null
+if [[ "$REPORT_OVERALL" == "1" ]]; then
+  python3 "$ROOT/scripts/generate_run_report.py" --runs-dir "$RUNS" --output "$OVERALL" >/dev/null
+fi
 echo "Raw log: $LOG"
 echo "Run report: $HTML"
 echo "Comparison report: $OVERALL"

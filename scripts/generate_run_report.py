@@ -45,9 +45,13 @@ def main():
     ap.add_argument("--runs-dir", required=True)
     ap.add_argument("--output", required=True)
     ap.add_argument("--input")
+    ap.add_argument("--labels", help="Comma-separated log stems to include")
     args = ap.parse_args()
     run_dir = pathlib.Path(args.runs_dir)
     paths = sorted(run_dir.glob("*.log"))
+    if args.labels:
+        wanted = {x.strip() for x in args.labels.split(",") if x.strip()}
+        paths = [p for p in paths if p.stem in wanted]
     if args.input and pathlib.Path(args.input).exists() and pathlib.Path(args.input) not in paths:
         paths.append(pathlib.Path(args.input))
     out = pathlib.Path(args.output)
