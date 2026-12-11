@@ -22,9 +22,15 @@ def parse_log(path):
     l1d_access, l1d_hit, l1d_miss = cache_stats("cpu0_L1D")
     llc_access, llc_hit, llc_miss = cache_stats("LLC")
     policy_names = {"baseline": "Baseline (DRRIP)", "lru": "LRU", "srrip": "SRRIP", "ship": "SHiP", "pacman_m": "PACMan-M", "pacman_h": "PACMan-H", "pacman_hm": "PACMan-HM"}
-    policy_key, _, workload = path.stem.partition("_")
-    policy = policy_names.get(policy_key, policy_key.replace("_", " ").title())
-    workload = workload.replace("_", " ") or path.stem
+    policy = path.stem
+    workload = path.stem
+    for policy_key in sorted(policy_names, key=len, reverse=True):
+        prefix = policy_key + "_"
+        if path.stem.startswith(prefix):
+            policy = policy_names[policy_key]
+            workload = path.stem[len(prefix):]
+            break
+    workload = workload.replace("_", " ")
     return {"label": path.stem, "policy": policy, "workload": workload,
             "status": "COMPLETED" if "ChampSim completed all CPUs" in text else "CHECK LOG",
             "trace": trace[-1] if trace else "not found", "ipc": float(ipc) if ipc != "—" else None,
