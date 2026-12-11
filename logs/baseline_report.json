@@ -1,0 +1,643 @@
+{
+  "champsim": "D:\\ACA-P09\\external\\ChampSim",
+  "dpc4": "D:\\ACA-P09\\external\\DPC4",
+  "configs": {
+    "fullBW": [
+      {
+        "path": "external\\ChampSim\\dpc4\\1C.fullBW.baseline.json",
+        "sha256": "2510684b36693585d3ed4e186219021af9ea6564ad827377258d53403296fb6a",
+        "facts": [
+          {
+            "path": "DIB.sets",
+            "value": 512
+          },
+          {
+            "path": "DIB.ways",
+            "value": 8
+          },
+          {
+            "path": "L1I.sets",
+            "value": 128
+          },
+          {
+            "path": "L1I.ways",
+            "value": 8
+          },
+          {
+            "path": "L1I.latency",
+            "value": 4
+          },
+          {
+            "path": "L1I.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "L1D.sets",
+            "value": 64
+          },
+          {
+            "path": "L1D.ways",
+            "value": 12
+          },
+          {
+            "path": "L1D.latency",
+            "value": 5
+          },
+          {
+            "path": "L1D.prefetcher",
+            "value": "berti"
+          },
+          {
+            "path": "L2C.sets",
+            "value": 2048
+          },
+          {
+            "path": "L2C.ways",
+            "value": 16
+          },
+          {
+            "path": "L2C.latency",
+            "value": 10
+          },
+          {
+            "path": "L2C.prefetcher",
+            "value": "pythia"
+          },
+          {
+            "path": "ITLB.sets",
+            "value": 16
+          },
+          {
+            "path": "ITLB.ways",
+            "value": 4
+          },
+          {
+            "path": "ITLB.latency",
+            "value": 1
+          },
+          {
+            "path": "DTLB.sets",
+            "value": 16
+          },
+          {
+            "path": "DTLB.ways",
+            "value": 4
+          },
+          {
+            "path": "DTLB.latency",
+            "value": 1
+          },
+          {
+            "path": "STLB.sets",
+            "value": 128
+          },
+          {
+            "path": "STLB.ways",
+            "value": 12
+          },
+          {
+            "path": "STLB.latency",
+            "value": 8
+          },
+          {
+            "path": "LLC.frequency",
+            "value": 4000
+          },
+          {
+            "path": "LLC.sets",
+            "value": 4096
+          },
+          {
+            "path": "LLC.ways",
+            "value": 12
+          },
+          {
+            "path": "LLC.rq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.wq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.pq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.mshr_size",
+            "value": 64
+          },
+          {
+            "path": "LLC.latency",
+            "value": 35
+          },
+          {
+            "path": "LLC.max_tag_check",
+            "value": 1
+          },
+          {
+            "path": "LLC.max_fill",
+            "value": 1
+          },
+          {
+            "path": "LLC.prefetch_as_load",
+            "value": false
+          },
+          {
+            "path": "LLC.virtual_prefetch",
+            "value": false
+          },
+          {
+            "path": "LLC.prefetch_activate",
+            "value": "LOAD,PREFETCH"
+          },
+          {
+            "path": "LLC.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "LLC.replacement",
+            "value": "drrip"
+          }
+        ]
+      },
+      {
+        "path": "external\\ChampSim\\dpc4\\1C.fullBW.nopref.json",
+        "sha256": "8abd4adbe32f7fd04a8a2a344b709a46ad14872d4e597741998420a9c6c76a8b",
+        "facts": [
+          {
+            "path": "DIB.sets",
+            "value": 512
+          },
+          {
+            "path": "DIB.ways",
+            "value": 8
+          },
+          {
+            "path": "L1I.sets",
+            "value": 128
+          },
+          {
+            "path": "L1I.ways",
+            "value": 8
+          },
+          {
+            "path": "L1I.latency",
+            "value": 4
+          },
+          {
+            "path": "L1I.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "L1D.sets",
+            "value": 64
+          },
+          {
+            "path": "L1D.ways",
+            "value": 12
+          },
+          {
+            "path": "L1D.latency",
+            "value": 5
+          },
+          {
+            "path": "L1D.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "L2C.sets",
+            "value": 2048
+          },
+          {
+            "path": "L2C.ways",
+            "value": 16
+          },
+          {
+            "path": "L2C.latency",
+            "value": 10
+          },
+          {
+            "path": "L2C.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "ITLB.sets",
+            "value": 16
+          },
+          {
+            "path": "ITLB.ways",
+            "value": 4
+          },
+          {
+            "path": "ITLB.latency",
+            "value": 1
+          },
+          {
+            "path": "DTLB.sets",
+            "value": 16
+          },
+          {
+            "path": "DTLB.ways",
+            "value": 4
+          },
+          {
+            "path": "DTLB.latency",
+            "value": 1
+          },
+          {
+            "path": "STLB.sets",
+            "value": 128
+          },
+          {
+            "path": "STLB.ways",
+            "value": 12
+          },
+          {
+            "path": "STLB.latency",
+            "value": 8
+          },
+          {
+            "path": "LLC.frequency",
+            "value": 4000
+          },
+          {
+            "path": "LLC.sets",
+            "value": 4096
+          },
+          {
+            "path": "LLC.ways",
+            "value": 12
+          },
+          {
+            "path": "LLC.rq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.wq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.pq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.mshr_size",
+            "value": 64
+          },
+          {
+            "path": "LLC.latency",
+            "value": 35
+          },
+          {
+            "path": "LLC.max_tag_check",
+            "value": 1
+          },
+          {
+            "path": "LLC.max_fill",
+            "value": 1
+          },
+          {
+            "path": "LLC.prefetch_as_load",
+            "value": false
+          },
+          {
+            "path": "LLC.virtual_prefetch",
+            "value": false
+          },
+          {
+            "path": "LLC.prefetch_activate",
+            "value": "LOAD,PREFETCH"
+          },
+          {
+            "path": "LLC.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "LLC.replacement",
+            "value": "drrip"
+          }
+        ]
+      }
+    ],
+    "limitBW": [
+      {
+        "path": "external\\ChampSim\\dpc4\\1C.limitBW.baseline.json",
+        "sha256": "e06bc0f3fa3ab89c2d0bbd8c0df0e300db517906cb547aa269a87ac5ddf5179c",
+        "facts": [
+          {
+            "path": "DIB.sets",
+            "value": 512
+          },
+          {
+            "path": "DIB.ways",
+            "value": 8
+          },
+          {
+            "path": "L1I.sets",
+            "value": 128
+          },
+          {
+            "path": "L1I.ways",
+            "value": 8
+          },
+          {
+            "path": "L1I.latency",
+            "value": 4
+          },
+          {
+            "path": "L1I.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "L1D.sets",
+            "value": 64
+          },
+          {
+            "path": "L1D.ways",
+            "value": 12
+          },
+          {
+            "path": "L1D.latency",
+            "value": 5
+          },
+          {
+            "path": "L1D.prefetcher",
+            "value": "berti"
+          },
+          {
+            "path": "L2C.sets",
+            "value": 2048
+          },
+          {
+            "path": "L2C.ways",
+            "value": 16
+          },
+          {
+            "path": "L2C.latency",
+            "value": 10
+          },
+          {
+            "path": "L2C.prefetcher",
+            "value": "pythia"
+          },
+          {
+            "path": "ITLB.sets",
+            "value": 16
+          },
+          {
+            "path": "ITLB.ways",
+            "value": 4
+          },
+          {
+            "path": "ITLB.latency",
+            "value": 1
+          },
+          {
+            "path": "DTLB.sets",
+            "value": 16
+          },
+          {
+            "path": "DTLB.ways",
+            "value": 4
+          },
+          {
+            "path": "DTLB.latency",
+            "value": 1
+          },
+          {
+            "path": "STLB.sets",
+            "value": 128
+          },
+          {
+            "path": "STLB.ways",
+            "value": 12
+          },
+          {
+            "path": "STLB.latency",
+            "value": 8
+          },
+          {
+            "path": "LLC.frequency",
+            "value": 4000
+          },
+          {
+            "path": "LLC.sets",
+            "value": 4096
+          },
+          {
+            "path": "LLC.ways",
+            "value": 12
+          },
+          {
+            "path": "LLC.rq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.wq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.pq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.mshr_size",
+            "value": 64
+          },
+          {
+            "path": "LLC.latency",
+            "value": 35
+          },
+          {
+            "path": "LLC.max_tag_check",
+            "value": 1
+          },
+          {
+            "path": "LLC.max_fill",
+            "value": 1
+          },
+          {
+            "path": "LLC.prefetch_as_load",
+            "value": false
+          },
+          {
+            "path": "LLC.virtual_prefetch",
+            "value": false
+          },
+          {
+            "path": "LLC.prefetch_activate",
+            "value": "LOAD,PREFETCH"
+          },
+          {
+            "path": "LLC.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "LLC.replacement",
+            "value": "drrip"
+          }
+        ]
+      },
+      {
+        "path": "external\\ChampSim\\dpc4\\1C.limitBW.nopref.json",
+        "sha256": "49da5f9ae92d118051c314ba6c7409058751c06cb3fb9891a69d434105dffbda",
+        "facts": [
+          {
+            "path": "DIB.sets",
+            "value": 512
+          },
+          {
+            "path": "DIB.ways",
+            "value": 8
+          },
+          {
+            "path": "L1I.sets",
+            "value": 128
+          },
+          {
+            "path": "L1I.ways",
+            "value": 8
+          },
+          {
+            "path": "L1I.latency",
+            "value": 4
+          },
+          {
+            "path": "L1I.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "L1D.sets",
+            "value": 64
+          },
+          {
+            "path": "L1D.ways",
+            "value": 12
+          },
+          {
+            "path": "L1D.latency",
+            "value": 5
+          },
+          {
+            "path": "L1D.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "L2C.sets",
+            "value": 2048
+          },
+          {
+            "path": "L2C.ways",
+            "value": 16
+          },
+          {
+            "path": "L2C.latency",
+            "value": 10
+          },
+          {
+            "path": "L2C.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "ITLB.sets",
+            "value": 16
+          },
+          {
+            "path": "ITLB.ways",
+            "value": 4
+          },
+          {
+            "path": "ITLB.latency",
+            "value": 1
+          },
+          {
+            "path": "DTLB.sets",
+            "value": 16
+          },
+          {
+            "path": "DTLB.ways",
+            "value": 4
+          },
+          {
+            "path": "DTLB.latency",
+            "value": 1
+          },
+          {
+            "path": "STLB.sets",
+            "value": 128
+          },
+          {
+            "path": "STLB.ways",
+            "value": 12
+          },
+          {
+            "path": "STLB.latency",
+            "value": 8
+          },
+          {
+            "path": "LLC.frequency",
+            "value": 4000
+          },
+          {
+            "path": "LLC.sets",
+            "value": 4096
+          },
+          {
+            "path": "LLC.ways",
+            "value": 12
+          },
+          {
+            "path": "LLC.rq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.wq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.pq_size",
+            "value": 32
+          },
+          {
+            "path": "LLC.mshr_size",
+            "value": 64
+          },
+          {
+            "path": "LLC.latency",
+            "value": 35
+          },
+          {
+            "path": "LLC.max_tag_check",
+            "value": 1
+          },
+          {
+            "path": "LLC.max_fill",
+            "value": 1
+          },
+          {
+            "path": "LLC.prefetch_as_load",
+            "value": false
+          },
+          {
+            "path": "LLC.virtual_prefetch",
+            "value": false
+          },
+          {
+            "path": "LLC.prefetch_activate",
+            "value": "LOAD,PREFETCH"
+          },
+          {
+            "path": "LLC.prefetcher",
+            "value": "no"
+          },
+          {
+            "path": "LLC.replacement",
+            "value": "drrip"
+          }
+        ]
+      }
+    ]
+  },
+  "module_system": "legacy-or-unresolved"
+}

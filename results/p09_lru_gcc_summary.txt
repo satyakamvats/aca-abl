@@ -1,0 +1,14 @@
+P09 ChampSim Run Summary
+========================
+Status: COMPLETED
+Trace: traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz
+Instructions: 5000002
+Cycles: 1805539
+IPC: 2.769
+Simulation time: 00 hr 01 min 03 sec
+P09 prefetch fills: 2
+P09 useless prefetch evictions: 0
+
+Interpretation:
+IPC is instructions completed per cycle; higher IPC is better when comparing identical traces and windows.
+This is one policy/trace run. A performance claim requires the matching baseline and additional traces.

@@ -1,7 +1,6 @@
-#include "srrip.h"
+#include "p09_srrip.h"
 #include <algorithm>
 
-champsim::modules::replacement::register_module<p09_srrip> p09_srrip_register("p09_srrip");
 
 long p09_srrip::find_victim(uint32_t, uint64_t, long set, const champsim::cache_block*, champsim::address, champsim::address, access_type) {
   for (;;) {

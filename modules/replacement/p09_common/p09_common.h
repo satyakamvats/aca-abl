@@ -32,9 +32,9 @@ struct line_state {
   uint64_t prefetch_fills = 0;
   uint64_t useless_prefetch_evictions = 0;
 
-  explicit line_state(champsim::modules::ModuleBuilder builder)
-      : sets(static_cast<long>(builder.get_parent<champsim::modules::cache_module>()->num_sets())),
-        ways(static_cast<long>(builder.get_parent<champsim::modules::cache_module>()->num_ways())),
+  explicit line_state(CACHE* cache)
+      : sets(static_cast<long>(cache->NUM_SET)),
+        ways(static_cast<long>(cache->NUM_WAY)),
         recency(static_cast<std::size_t>(sets * ways), 0),
         prefetched(static_cast<std::size_t>(sets * ways), 0),
         demand_seen(static_cast<std::size_t>(sets * ways), 0) {}
@@ -77,7 +77,7 @@ struct line_state {
 };
 
 inline uint32_t signature(champsim::address ip) {
-  auto x = static_cast<uint64_t>(ip);
+  auto x = ip.template to<uint64_t>();
   x ^= x >> 17;
   x *= 0xed5ad4bbU;
   x ^= x >> 11;

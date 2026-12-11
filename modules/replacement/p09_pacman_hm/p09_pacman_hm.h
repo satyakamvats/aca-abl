@@ -1,0 +1,15 @@
+#ifndef P09_PACMAN_HM_H
+#define P09_PACMAN_HM_H
+#include <vector>
+#include "../p09_common/p09_common.h"
+
+struct p09_pacman_hm : public champsim::modules::replacement {
+  p09::line_state state; std::vector<uint8_t> rrpv;
+  explicit p09_pacman_hm(CACHE* cache) : replacement(cache), state(cache), rrpv(static_cast<std::size_t>(state.sets*state.ways),3) {}
+  void initialize_replacement() {}
+  long find_victim(uint32_t,uint64_t,long,const champsim::cache_block*,champsim::address,champsim::address,access_type);
+  void update_replacement_state(uint32_t,long,long,champsim::address,champsim::address,champsim::address,access_type,bool);
+  void replacement_cache_fill(uint32_t,long,long,champsim::address,champsim::address,champsim::address,access_type);
+  void replacement_final_stats() { state.final_stats(); }
+};
+#endif

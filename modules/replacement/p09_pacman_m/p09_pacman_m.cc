@@ -1,5 +1,4 @@
-#include "pacman_m.h"
-champsim::modules::replacement::register_module<p09_pacman_m> p09_pacman_m_register("p09_pacman_m");
+#include "p09_pacman_m.h"
 long p09_pacman_m::find_victim(uint32_t, uint64_t, long set, const champsim::cache_block*, champsim::address, champsim::address, access_type) {
   for (;;) { for (long way=0; way<state.ways; ++way) if (rrpv[state.index(set,way)]==3) { state.record_victim(set,way); return way; } for (long way=0; way<state.ways; ++way) ++rrpv[state.index(set,way)]; }
 }

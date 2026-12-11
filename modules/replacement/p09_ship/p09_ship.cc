@@ -1,6 +1,4 @@
-#include "ship.h"
-
-champsim::modules::replacement::register_module<p09_ship> p09_ship_register("p09_ship");
+#include "p09_ship.h"
 
 long p09_ship::find_victim(uint32_t, uint64_t, long set, const champsim::cache_block*, champsim::address, champsim::address, access_type type) {
   for (;;) {

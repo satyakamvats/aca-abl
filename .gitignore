@@ -1,0 +1,23 @@
+# External simulator checkout and downloaded traces
+external/ChampSim/
+external/DPC4/
+traces/
+
+# Generated experiment outputs and build products
+results/raw/
+results/*.log
+results/*.json
+results/*.csv
+submission/rendered/
+*.o
+*.d
+
+# Local scratch files created by terminal experiments
+Appending
+Disabled
+Disabling
+Generating
+Importing
+Locally
+Updating
+modules/replacement/_legacy_*/
