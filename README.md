@@ -2,7 +2,7 @@
 
 This repository is the implementation scaffold and submission pack for S5CSPE04 ABL2, project P09, for Satyakam Vats (1SI24CS157). It targets the CMU-SAFARI DPC4 ChampSim fork with Berti at L1D, Pythia at L2, and a controlled comparison of LLC replacement policies.
 
-The current checkout is intentionally honest about the execution state. At preparation time the host had approximately 0.68 GB free, no working network route to GitHub, no usable C++ compiler invocation, and no DPC4 traces. Therefore no IPC, MPKI, speedup, confidence interval, trace hash, or ChampSim commit hash is fabricated. The analysis scripts emit `pending` until real raw simulator output is present.
+The checkout contains the Windows/MSYS2 UCRT64 implementation, the pinned ChampSim and DPC4 repositories, the deterministic 32-trace selection plan, and the campaign scripts. Results are claimable only after the expected 448 logs pass the collection and pairing checks.
 
 ## Quick start after resources are available
 
@@ -12,6 +12,7 @@ git clone https://github.com/CMU-SAFARI/DPC4.git external/DPC4
 git -C external/ChampSim rev-parse HEAD
 git -C external/DPC4 rev-parse HEAD
 python scripts/select_traces.py --manifest external/DPC4/manifest.txt --out configs/trace_plan.csv
+python scripts/download_selected_traces.py --manifest external/DPC4/manifest.txt --plan configs/trace_plan.csv --root external/ChampSim/traces --workers 4
 python scripts/verify_baseline.py --champsim external/ChampSim --dpc4 external/DPC4
 python scripts/apply_config.py --baseline external/ChampSim/config/1C.fullBW.json --policy srrip --out configs/generated/1C.fullBW.srrip.json
 ./make_all.sh
@@ -37,16 +38,15 @@ bash scripts/run_and_report.sh p09_lru_gcc traces/SPEC17/602.gcc_s-1850B.champsi
 
 The runner saves the raw log under `results/runs/`, creates a per-run HTML report there, and refreshes `results/run_report.html` with an IPC comparison chart for every completed log. Use a different label for each policy or trace, such as `baseline_gcc`, `p09_srrip_gcc`, or `p09_ship_gcc`. The default window is 1,000,000 warm-up instructions and 5,000,000 simulation instructions; override it with `WARMUP_INSTRUCTIONS` and `SIMULATION_INSTRUCTIONS` if the assignment run rule changes.
 
-To build and run the complete seven-policy comparison on the same trace, use one command:
+To build and run the complete P09 matrix after the manifest and selected traces are available, use one command:
 
 ```bash
-bash scripts/build_and_run_matrix.sh \
-  traces/SPEC17/602.gcc_s-1850B.champsimtrace.xz \
-  traces/SPEC17/600.perlbench_s-1273B.champsimtrace.xz \
-  traces/SPEC17/603.bwaves_s-1080B.champsimtrace.xz
+bash scripts/run_full_campaign.sh
 ```
 
-This builds DRRIP, LRU, SRRIP, SHiP-PC, PACMan-M, PACMan-H and PACMan-HM as separate executables, then runs every policy on every trace supplied to the command and refreshes one combined comparison HTML. Compiler warnings are saved under `results/build_logs/` instead of filling the terminal. To run the policy/trace jobs in parallel, use `PARALLEL_RUNS=1` before the command; this uses more CPU and memory.
+This builds DRRIP, LRU, SRRIP, SHiP-PC and PACMan-M/H/HM for both `1C.fullBW` and `1C.limitBW`, then runs all seven policies on all 32 selected traces. The default is four parallel jobs, one million warm-up instructions and five million measured instructions. Set `PARALLEL_JOBS=2` if memory pressure appears. Completed logs are resumed automatically; set `RESUME_RUNS=0` to force reruns. Compiler output is saved under `results/build_logs/`.
+
+The campaign writes `results/metrics.csv`, `results/summary.csv` and a filterable `results/run_report.html`. The metrics collector requires every expected row to be complete before the campaign is considered claimable.
 
 If a trace has no post-warmup L1D misses, use `STRESS_CACHE=1` for a controlled diagnostic comparison. This applies the same tiny L1D (1×1), L2 (8×4), and multi-way LLC (64×4) geometry to every policy, and disables L1D/L2 prefetching so demand replacement behavior reaches the LLC. The LLC has multiple ways intentionally, so policies have a real victim choice.
 

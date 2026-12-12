@@ -14,7 +14,7 @@ def find_llc(obj, path=""):
         for i,v in enumerate(obj): yield from find_llc(v,f"{path}[{i}]")
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument("--baseline",required=True); ap.add_argument("--policy",choices=POLICIES,required=True); ap.add_argument("--out",required=True); ap.add_argument("--stress",action="store_true"); ap.add_argument("--keep-prefetch",action="store_true"); args=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument("--baseline",required=True); ap.add_argument("--policy",choices=POLICIES,required=True); ap.add_argument("--out",required=True); ap.add_argument("--stress",action="store_true"); ap.add_argument("--keep-prefetch",action="store_true"); ap.add_argument("--disable-prefetch",action="store_true", help="Use demand-only L1D/L2C for stable cross-trace policy comparisons."); args=ap.parse_args()
     data=json.loads(pathlib.Path(args.baseline).read_text(encoding="utf-8")); matches=list(find_llc(data))
     if len(matches)!=1: raise SystemExit(f"Expected exactly one LLC object; found {len(matches)}. Inspect the fork and adapt explicitly.")
     path,obj=matches[0]
@@ -37,6 +37,11 @@ def main():
         if not getattr(args, "keep_prefetch", False):
             data["L1D"]["prefetcher"] = "no"
             data["L2C"]["prefetcher"] = "no"
+    if args.disable_prefetch:
+        if not isinstance(data.get("L1D"), dict) or not isinstance(data.get("L2C"), dict):
+            raise SystemExit("--disable-prefetch requires L1D and L2C objects.")
+        data["L1D"]["prefetcher"] = "no"
+        data["L2C"]["prefetcher"] = "no"
     out=pathlib.Path(args.out); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"out":str(out),"llc_path":path,"policy":obj.get("replacement")},indent=2))
 

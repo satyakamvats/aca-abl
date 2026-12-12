@@ -47,7 +47,8 @@ def main():
     out = pathlib.Path(args.out); out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as f:
         fields = ["trace_id", "path", "suite", "subsuite", "split", "order", "manifest_sha256"]
-        w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(selected)
+        w = csv.DictWriter(f, fieldnames=fields); w.writeheader()
+        w.writerows({k: row[k] for k in fields} for row in selected)
     print(json.dumps({"rule": RULE, "manifest_sha256": digest, "selected": len(selected), "by_suite": {s: sum(r["suite"] == s for r in selected) for s in MAP.values()}}, indent=2))
 
 if __name__ == "__main__": main()

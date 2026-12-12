@@ -22,7 +22,17 @@ export MSYSTEM=UCRT64
 export PATH="/ucrt64/bin:/usr/bin:$PATH"
 cd "$CHAMPSIM"
 echo "Running $LABEL"
-"$BINARY" --warmup-instructions "$WARMUP" --simulation-instructions "$SIM" "$TRACE" > "$LOG" 2>&1
+set +e
+# ChampSim repeats this informational line once per replayed instruction when
+# a finite trace is shorter than the requested window. Filter it in real time
+# so large campaigns do not spend most of their time writing redundant output.
+"$BINARY" --warmup-instructions "$WARMUP" --simulation-instructions "$SIM" "$TRACE" 2>&1 |
+  grep -v '^\*\*\* Reached end of trace:' > "$LOG"
+SIM_STATUS=${PIPESTATUS[0]}
+set -e
+if [[ "$SIM_STATUS" != "0" ]]; then
+  exit "$SIM_STATUS"
+fi
 python3 "$ROOT/scripts/generate_run_report.py" --runs-dir "$RUNS" --input "$LOG" --output "$HTML" >/dev/null
 if [[ "$REPORT_OVERALL" == "1" ]]; then
   python3 "$ROOT/scripts/generate_run_report.py" --runs-dir "$RUNS" --output "$OVERALL" >/dev/null

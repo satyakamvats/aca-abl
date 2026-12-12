@@ -9,5 +9,5 @@
   "held_out_traces_per_suite": 3,
   "optional": ["4C", "shippp"],
   "development_window": {"warmup_instructions": 1000000, "simulation_instructions": 5000000},
-  "final_window": {"source": "pinned DPC4 run rule", "status": "to be read from actual fork"}
+  "final_window": {"warmup_instructions": 1000000, "simulation_instructions": 5000000, "source": "P09 approved Windows campaign window", "status": "fixed"}
 }
