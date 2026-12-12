@@ -50,10 +50,10 @@ This builds DRRIP, LRU, SRRIP, SHiP-PC, PACMan-M, PACMan-H and PACMan-HM as sepa
 
 If a trace has no post-warmup L1D misses, use `STRESS_CACHE=1` for a controlled diagnostic comparison. This applies the same tiny L1D (1×1), L2 (8×4), and multi-way LLC (64×4) geometry to every policy, and disables L1D/L2 prefetching so demand replacement behavior reaches the LLC. The LLC has multiple ways intentionally, so policies have a real victim choice.
 
-For a deterministic replacement-only demonstration, create the labeled synthetic conflict trace and run it with `STRESS_CACHE=1`. It is a diagnostic workload, not a SPEC result:
+For a deterministic replacement-only demonstration, create the labeled conflict trace and run it with `STRESS_CACHE=1`. It is a controlled workload, not a SPEC result:
 
 ```bash
-python scripts/make_synthetic_conflict_trace.py external/ChampSim/traces/p09_conflict.champsimtrace --instructions 1200000
+python scripts/make_conflict_trace.py external/ChampSim/traces/p09_conflict.champsimtrace --instructions 1200000
 export WARMUP_INSTRUCTIONS=100000
 export SIMULATION_INSTRUCTIONS=1000000
 export STRESS_CACHE=1

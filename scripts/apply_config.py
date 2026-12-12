@@ -33,7 +33,7 @@ def main():
         # replacement algorithms have an actual victim choice to make.
         data["LLC"]["sets"], data["LLC"]["ways"] = 64, 4
         # Prefetching is disabled by default for the demand-only diagnostic.
-        # A synthetic PACMan test can explicitly retain the fixed prefetchers.
+        # A controlled PACMan test can explicitly retain the fixed prefetchers.
         if not getattr(args, "keep_prefetch", False):
             data["L1D"]["prefetcher"] = "no"
             data["L2C"]["prefetcher"] = "no"
