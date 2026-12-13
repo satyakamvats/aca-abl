@@ -1,24 +1,25 @@
 # Status
 
-## Completed in this checkout
+## Completed campaign
 
-- Windows MSYS2 UCRT64 build completed on the D: drive.
-- Seven policies built and run: DRRIP baseline, LRU, SRRIP, SHiP-PC, PACMan-M, PACMan-H and PACMan-HM.
-- SPEC17/602.gcc_s-1850B completed for all seven policies at a 1M-instruction simulation window.
-- SPEC17/603.bwaves_s-1080B completed for all seven policies at a 5M-instruction simulation window.
-- Raw logs, per-run HTML pages and the comparison dashboard are present under `results/`.
-- The report records the measured result: every policy ties on both completed traces (602.gcc_s IPC 1.242; 603.bwaves_s IPC 5.000).
-- The latest repository wording is clean and the implementation is pushed at commit `1caac72`.
+- Windows MSYS2 UCRT64 campaign completed on the D: drive.
+- Exactly 32 selected traces were used: eight each from AI-ML, Graph, Google and SPEC17, with five training and three held-out traces per collection.
+- All seven policies completed in both `1C.fullBW` and `1C.limitBW` modes: 448 simulations total.
+- Every run used 1,000,000 warm-up instructions and 5,000,000 measured instructions.
+- `results/metrics.csv` contains 448 `ok` rows and `results/summary.csv` contains 96 paired summary groups.
+- `results/run_report.html` is the generated comparison dashboard.
+- The final DOCX report uses the measured CSVs, confidence intervals, LLC MPKI and prefetch counters.
 
-## Scope and limitations
+## Reproducibility
 
-- The AI-ML, Graph and Google collections, held-out traces, repeated seeds and confidence intervals are not part of this completed run set.
-- The available logs show zero LLC misses and zero project prefetch counters in these windows, so no policy advantage is claimed.
-- A larger LLC-active campaign is required before drawing conclusions about replacement-policy effectiveness.
-
-## Reproducibility locations
-
-- Build/run scripts: `scripts/`
+- Build and run scripts: `scripts/`
+- Fixed trace plan: `configs/trace_plan.csv`
 - Policy modules: `modules/replacement/`
 - Raw outputs: `results/runs/`
 - Dashboard: `results/run_report.html`
+
+## Scope notes
+
+- The campaign is single-core and uses demand-only L1D/L2C prefetchers for stable Windows execution.
+- Four-core and SHiP++ experiments remain outside the core matrix.
+- Three initially selected traces were replaced after ChampSim allocator failures; the final trace plan is authoritative and all replacement files were manifest-size and gzip verified.

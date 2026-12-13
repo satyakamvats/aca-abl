@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $root = 'D:\ACA-P09'
-$traceDir = Join-Path $root 'external\ChampSim\traces\gtrace_v2\merced'
+$traceDir = Join-Path $root 'external\ChampSim\traces\gtrace_v2\yankee'
 $logPath = Join-Path $root 'results\finish_campaign_after_download.log'
 
 function Write-Log([string]$Message) {
@@ -26,16 +26,17 @@ function Assemble([string]$Name, [long]$Expected, [int]$Count) {
         Start-Sleep -Seconds 30
     }
     if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Force }
-    $copyArgs = '/c', 'copy', '/b', (($parts | ForEach-Object { '"' + $_ + '"' }) -join '+'), '"' + $target + '"'
-    & cmd.exe @copyArgs | Out-Null
+    $copyCommand = '/c copy /b ' + (($parts | ForEach-Object { '"' + $_ + '"' }) -join '+') + ' "' + $target + '"'
+    & cmd.exe $copyCommand | Out-Null
     if ((Get-Item -LiteralPath $target).Length -ne $Expected) { throw "Unexpected assembled size for $Name" }
     Write-Log "Assembled and size-verified $Name ($Expected bytes)"
 }
 
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $logPath) | Out-Null
 Write-Log 'Replacement download worker started.'
-Assemble 'merced_0055.champsim.gz' 2386869816 8
-Assemble 'merced_0060.champsim.gz' 2319833512 4
+Assemble 'yankee_0005.champsim.gz' 2444108700 4
+Assemble 'yankee_0010.champsim.gz' 2270969376 4
+Assemble 'yankee_0003.champsim.gz' 2714583884 4
 
 $bash = 'D:\msys64\usr\bin\bash.exe'
 $env:MSYSTEM = 'UCRT64'
