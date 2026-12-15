@@ -48,6 +48,16 @@ This builds DRRIP, LRU, SRRIP, SHiP-PC and PACMan-M/H/HM for both `1C.fullBW` an
 
 The campaign writes `results/metrics.csv`, `results/summary.csv` and a filterable `results/run_report.html`. The metrics collector requires every expected row to be complete before the campaign is considered claimable.
 
+## Architecture and experiment diagrams
+
+The following diagrams are included for the report, viva and project demonstration:
+
+- [Architecture flow](docs/architecture-flow.md) — trace, CPU, cache hierarchy, replacement policy and memory.
+- [Experiment workflow](docs/experiment-workflow.md) — trace selection through the 448-run campaign and validation.
+- [Results pipeline](docs/results-pipeline.md) — raw logs through CSV validation, charts and report tables.
+
+GitHub renders the Mermaid diagrams directly. Open any link above and switch to the rendered view to explain the project visually.
+
 If a trace has no post-warmup L1D misses, use `STRESS_CACHE=1` for a controlled diagnostic comparison. This applies the same tiny L1D (1×1), L2 (8×4), and multi-way LLC (64×4) geometry to every policy, and disables L1D/L2 prefetching so demand replacement behavior reaches the LLC. The LLC has multiple ways intentionally, so policies have a real victim choice.
 
 For a deterministic replacement-only demonstration, create the labeled conflict trace and run it with `STRESS_CACHE=1`. It is a controlled workload, not a SPEC result:
