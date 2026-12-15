@@ -13,6 +13,12 @@ BINARY="${3:-$CHAMPSIM/bin/1C.fullBW.baseline}"
 WARMUP="${WARMUP_INSTRUCTIONS:-1000000}"
 SIM="${SIMULATION_INSTRUCTIONS:-5000000}"
 
+# Accept either a ChampSim-relative path such as bin/my_binary or a
+# repository-relative path such as external/ChampSim/bin/my_binary.
+if [[ "$BINARY" == external/ChampSim/* ]]; then
+  BINARY="$ROOT/$BINARY"
+fi
+
 mkdir -p "$RUNS"
 LOG="$RUNS/$LABEL.log"
 HTML="$RUNS/$LABEL.html"
